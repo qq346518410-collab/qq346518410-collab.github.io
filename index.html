@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>Ashen 阿沈 · 摄影与影片</title>
+<meta name="description" content="阿沈 Ashen 的摄影与影片作品集。大疆天空之城签约摄影师、8KRAW 签约摄影师、短视频创作者。">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="media/p52-s.webp" as="image" fetchpriority="high" media="(orientation:landscape)">
+<link rel="preload" href="media/p14-s.webp" as="image" fetchpriority="high" media="(orientation:portrait)">
+<link rel="preload" href="fonts/titleit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodyit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="portfolio.js?v=6" defer></script>
+<script src="atlas.js?v=6" defer fetchpriority="low"></script>
+<script src="three.js" defer fetchpriority="low"></script>
+</head>
+<body>
+<header id="bar">
+ <a class="mark" href="#home" aria-label="Ashen"><img width="56" height="44" src="mark.svg" alt=""><span lang="en">ASHEN</span></a>
+ <span class="role" lang="en">Photographer &amp; Filmmaker</span>
+ <nav>
+  <a href="#photos" data-zh="摄影" data-en="Photography">摄影</a>
+  <a href="#films" data-zh="影片" data-en="Films">影片</a>
+  <a href="#about" data-zh="关于" data-en="About">关于</a>
+  <button id="lang" lang="en" aria-label="Switch to English">EN</button>
+ </nav>
+</header>
+<main>
+<section class="hero" id="home" aria-label="Ashen">
+ <div class="haze" aria-hidden="true"></div>
+ <div class="dust" aria-hidden="true"></div>
+ <button class="landscape" aria-label="查看摄影作品">
+  <picture>
+   <source media="(orientation:portrait)" srcset="media/p14-s.webp">
+   <img src="media/p52-s.webp" alt="Ashen" fetchpriority="high" draggable="false">
+  </picture>
+  <canvas aria-hidden="true"></canvas>
+ </button>
+ <div class="folio" aria-live="polite" aria-atomic="true">
+  <div class="identity"><span class="counter">01</span><i></i><span class="zh"><span class="wide-label">经典轿车</span><span class="tall-label">鸟居之下</span></span></div>
+  <h1 lang="en"><span class="wide-label">Classic</span><span class="tall-label">Torii</span></h1>
+ </div>
+ <button class="audio" id="audio" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>SOUND OFF</span></button>
+ <div class="turn" role="group" aria-label="切换封面">
+  <button id="backCover" aria-label="上一张"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M11 1 2 10l9 9M2 10h29"/></svg></button>
+  <div class="choices"></div>
+  <button id="nextCover" aria-label="下一张"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="m21 1 9 9-9 9M1 10h29"/></svg></button>
+ </div>
+ <a class="scroll" href="#photos" aria-label="浏览作品">SCROLL<svg viewBox="0 0 20 28" aria-hidden="true"><path d="m2 18 8 8 8-8M10 1v25"/></svg></a>
+</section>
+
+<section id="photos" class="exhibit" aria-labelledby="photo-title">
+ <div class="ambient" aria-hidden="true"></div>
+ <div class="section exhibit-head">
+  <h2 id="photo-title"><span data-zh="摄影" data-en="Photography">摄影</span><small lang="en">Photography</small></h2>
+  <div class="formats" role="group" aria-label="画幅方向">
+   <button data-series="landscape" aria-pressed="true"><svg viewBox="0 0 24 22" aria-hidden="true"><rect x="1.5" y="4" width="21" height="14"/></svg><span data-zh="横幅" data-en="Landscape">横幅</span></button>
+   <button data-series="portrait" aria-pressed="false"><svg viewBox="0 0 24 22" aria-hidden="true"><rect x="5.5" y="1.25" width="13" height="19.5"/></svg><span data-zh="竖幅" data-en="Portrait">竖幅</span></button>
+  </div>
+  <div class="modes" role="group" aria-label="摄影浏览方式">
+   <button id="arc" aria-pressed="true"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M2 2Q11 6 20 2v14Q11 12 2 16ZM8 4v10m6-10v10"/></svg><span data-zh="环幕" data-en="Orbit">环幕</span></button>
+   <button id="room" aria-pressed="false"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 4v10m20-10v10M5 2h12v14H5Z"/></svg><span data-zh="展廊" data-en="Gallery">展廊</span></button>
+   <button id="wall" aria-pressed="false"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M2 2h7v5H2zM13 2h7v5h-7zM2 11h7v5H2zM13 11h7v5h-7z"/></svg><span data-zh="总览" data-en="Grid">总览</span></button>
+  </div>
+ </div>
+ <div id="room-view">
+  <div class="rail" aria-roledescription="carousel" aria-label="摄影展廊"></div>
+  <div class="control-line">
+   <div class="caption" aria-live="polite"><strong></strong><span></span></div>
+   <div class="ruler" role="group" aria-label="选取照片"></div>
+   <div class="steps"><button id="previousPhoto" data-zh="上一张" data-en="Prev">上一张</button><button id="nextPhoto" data-zh="下一张" data-en="Next">下一张</button></div>
+  </div>
+ </div>
+ <div id="arc-view" hidden>
+  <div class="drum"></div>
+  <button id="glide"><i aria-hidden="true"></i><span></span></button>
+ </div>
+ <div id="wall-view" class="section" hidden></div>
+</section>
+<section id="films" class="exhibit" aria-labelledby="film-title">
+ <div class="section exhibit-head">
+  <h2 id="film-title"><span data-zh="影片" data-en="Films">影片</span><small lang="en">Films</small></h2>
+  <div class="groups" role="group" aria-label="影片类型">
+   <button data-group="films" aria-pressed="true" data-zh="全部" data-en="All">全部</button>
+   <button data-group="shorts" aria-pressed="false" data-zh="短片" data-en="Shorts">短片</button>
+   <button data-group="brands" aria-pressed="false" data-zh="品牌合作" data-en="Commercial">品牌合作</button>
+  </div>
+ </div>
+ <div class="section screenings" id="program" aria-live="polite"></div>
+</section>
+<section id="about" class="section" aria-labelledby="bio-title">
+ <div class="profile"><figure><img src="media/ashen.jpg" alt="阿沈 Ashen" loading="lazy" width="1080" height="1080"></figure>
+ <div class="bio">
+ <div><h2 id="bio-title">Ashen<span>阿沈</span></h2>
+ <p data-zh="摄影师、短视频创作者" data-en="Photographer and filmmaker">摄影师、短视频创作者</p></div>
+ <div class="bio-text">
+  <p data-zh="大疆天空之城签约摄影师" data-en="Contracted photographer for DJI SkyPixel">大疆天空之城签约摄影师</p>
+  <p data-zh="8KRAW 签约摄影师" data-en="Contracted photographer for 8KRAW">8KRAW 签约摄影师</p>
+  <p class="brands"><small data-zh="合作品牌" data-en="Brand collaborations">合作品牌</small>DJI　 NiSi　 VILTROX</p>
+ </div>
+ </div>
+ </div>
+ <div class="links">
+  <a href="https://space.bilibili.com/35322239" target="_blank" rel="noopener noreferrer">Bilibili</a>
+  <a href="https://www.xinpianchang.com/u12717106" target="_blank" rel="noopener noreferrer" data-zh="新片场" data-en="Xinpianchang">新片场</a>
+  <button data-code="500px">500px</button>
+  <button data-code="red" data-zh="小红书" data-en="RED">小红书</button>
+  <button data-code="wechat" data-zh="微信视频号" data-en="WeChat Channels">微信视频号</button>
+ </div>
+</section>
+</main>
+<footer class="section"><span>© Ashen</span><a href="#home" data-zh="回到顶部" data-en="Back to top">回到顶部</a></footer>
+<dialog id="viewer" aria-labelledby="project-title">
+ <div class="viewer-inner">
+ <div class="viewer-top">
+  <span id="position"></span>
+  <button class="close" aria-label="关闭" autofocus><i></i></button>
+ </div>
+ <div class="stage"><img id="full" alt=""><button id="expand" aria-label="放大"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+ <div class="strip" role="group"></div>
+ <div class="legend">
+  <div><h2 id="project-title"></h2><p id="info"></p></div>
+  <a class="photo-link" target="_blank" rel="noopener noreferrer" hidden>500px <span aria-hidden="true">↗</span></a>
+  <a class="watch" target="_blank" rel="noopener noreferrer"><i></i><span></span></a>
+ </div>
+ <div class="switch"><button id="prev" data-zh="上一件" data-en="Previous work">上一件</button><button id="next" data-zh="下一件" data-en="Next work">下一件</button></div>
+ </div>
+</dialog>
+<dialog id="social" aria-labelledby="platform">
+ <button class="close" aria-label="关闭" autofocus><i></i></button>
+ <h2 id="platform"></h2>
+ <div class="qr-paper"><img alt="二维码" width="255" height="255"></div><p></p>
+ <a target="_blank" rel="noopener noreferrer" data-zh="访问主页" data-en="Open profile">访问主页</a>
+</dialog>
+</body></html>
